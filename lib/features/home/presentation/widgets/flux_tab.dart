@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/presentation/widgets/campus_info_slider.dart';
 import '../../../../../core/theme/app_colors.dart';
 
 class FluxTab extends StatelessWidget {
@@ -31,15 +32,32 @@ class FluxTab extends StatelessWidget {
     ];
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: messages.length,
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      itemCount: messages.length + 1,
       itemBuilder: (context, index) {
-        final msg = messages[index];
+        if (index == 0) {
+          return const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CampusInfoSlider(),
+              SizedBox(height: 24),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.0),
+                child: Text('Actualités', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              ),
+              SizedBox(height: 16),
+            ],
+          );
+        }
+        
+        final msg = messages[index - 1];
         final isAlert = msg['type'] == 'alert';
-        return Card(
-          elevation: 2,
-          margin: const EdgeInsets.only(bottom: 16),
-          child: Padding(
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Card(
+            elevation: 0,
+            margin: const EdgeInsets.only(bottom: 16),
+            child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,6 +94,7 @@ class FluxTab extends StatelessWidget {
               ],
             ),
           ),
+        ),
         );
       },
     );

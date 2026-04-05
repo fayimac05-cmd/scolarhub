@@ -5,6 +5,8 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/screens/login_screen.dart';
 import 'features/auth/presentation/screens/signup_screen.dart';
 import 'features/home/presentation/screens/home_screen.dart';
+import 'features/professor/presentation/screens/professor_dashboard_screen.dart';
+import 'features/admin/presentation/screens/admin_dashboard_screen.dart';
 import 'features/profile/presentation/screens/profile_screen.dart';
 import 'features/splash/presentation/screens/splash_screen.dart';
 
@@ -35,6 +37,8 @@ class ScolarHubApp extends StatelessWidget {
         '/login': (context) => const LoginScreen(),
         '/signup': (context) => const SignupScreen(),
         '/home': (context) => const HomeScreen(),
+        '/prof_home': (context) => const ProfessorDashboardScreen(),
+        '/admin_home': (context) => const AdminDashboardScreen(),
         '/profile': (context) => const ProfileScreen(),
       },
     );

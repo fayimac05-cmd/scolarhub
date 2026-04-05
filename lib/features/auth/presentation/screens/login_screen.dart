@@ -12,12 +12,18 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _matriculeController = TextEditingController();
   final _passwordController = TextEditingController();
+  String _selectedRole = 'Étudiant';
 
   void _login() {
     if (_formKey.currentState!.validate()) {
-      // Simulate login logic, usually you would check roles here via backend
-      // and redirect to Home.
-      Navigator.pushReplacementNamed(context, '/home');
+      // Simulate login logic, branch route based on selected role
+      if (_selectedRole == 'Professeur') {
+        Navigator.pushReplacementNamed(context, '/prof_home');
+      } else if (_selectedRole == 'Administrateur') {
+        Navigator.pushReplacementNamed(context, '/admin_home');
+      } else {
+        Navigator.pushReplacementNamed(context, '/home'); // Student
+      }
     }
   }
 
@@ -34,11 +40,14 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const SizedBox(height: 60),
                 // Logo placeholder
-                const Center(
-                  child: CircleAvatar(
-                    radius: 50,
-                    backgroundColor: AppColors.primary,
-                    child: Icon(Icons.school, size: 50, color: AppColors.white),
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: const BoxDecoration(
+                      color: AppColors.secondary,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.school, size: 56, color: AppColors.primary),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -54,6 +63,24 @@ class _LoginScreenState extends State<LoginScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
+                DropdownButtonFormField<String>(
+                  value: _selectedRole,
+                  decoration: const InputDecoration(
+                    labelText: 'Rôle',
+                    prefixIcon: Icon(Icons.person, color: AppColors.primary),
+                  ),
+                  items: ['Étudiant', 'Professeur', 'Administrateur']
+                      .map((role) => DropdownMenuItem(value: role, child: Text(role)))
+                      .toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() {
+                        _selectedRole = value;
+                      });
+                    }
+                  },
+                ),
+                const SizedBox(height: 16),
                 TextFormField(
                   controller: _matriculeController,
                   decoration: const InputDecoration(
